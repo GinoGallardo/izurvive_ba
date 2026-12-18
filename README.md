@@ -10,11 +10,9 @@ No es el mapa oficial del juego ni usa sus imágenes. Es un ejercicio para proba
 
 La idea fue aprender a mostrar un mapa interactivo sin armar un backend: teselas vectoriales, datos de OpenStreetMap, un listado oficial de bomberos y un pin propio que se guarda en el navegador.
 
-El caso que motivó el detalle de bomberos fue la estación de Voluntarios de San Telmo (Balcarce 1249). En la foto satelital se ve el cuartel, pero Overpass no lo devolvía como `fire_station`. Por eso los cuarteles salen del dataset abierto de la Ciudad y no solo de la consulta en vivo.
-
 ## Cómo está hecho
 
-Todo vive en un solo HTML (`index (1).html`) más `data.js` y las fotos de `img/`.
+Todo vive en un solo HTML (`index.html`) más `data.js` y las fotos de `img/`.
 
 1. Leaflet dibuja la vista, la grilla de 250 m, los íconos, la medición y el pin de ubicación.
 2. MapLibre, a través de `maplibre-gl-leaflet`, carga el estilo vectorial Bright de OpenFreeMap.
@@ -56,7 +54,9 @@ Desde la carpeta del proyecto:
 python -m http.server 8765
 ```
 
-Abrí [http://127.0.0.1:8765/index%20(1).html](http://127.0.0.1:8765/index%20(1).html).
+Abrí [http://127.0.0.1:8765](http://127.0.0.1:8765).
+
+Para compartirlo, importá el repo en [Vercel](https://vercel.com/) (framework **Other**, sin comando de build). El sitio es estático: no hace falta el `python` ni una base de datos. Vercel publica `index.html` en la raíz, con HTTPS, así el GPS del pin también puede pedir permiso. Las teselas y Overpass se piden desde el navegador, igual que en local.
 
 - **Mapas**: cambia entre las 15 comunas. El hash queda como `#c1`, `#c14`, etc.
 - **Casillas de la izquierda**: prenden y apagan parques, agua, trenes, subte, bomberos, comisarías, fauna, villas, autos y hospitales.
